@@ -1,0 +1,23 @@
+Scenario Analysis (Các kịch bản lỗi)
+1: Ảnh không hiển thị trên giao diện
+Nguyên nhân: Đặt ảnh sai thư mục (ví dụ để trong resources/templates thay vì static)
+Hậu quả: HTML không load được ảnh avatar
+Cách đúng:
+Ảnh phải đặt tại: src/main/resources/static/images
+
+2: Không truy cập được ứng dụng
+Nguyên nhân: Cấu hình sai port hoặc quên đổi URL
+server.port=8081
+Nhưng lại truy cập: http://localhost:8080
+Hậu quả: Không vào được web
+-> Đúng: http://localhost:8081/med-manager
+
+3: Form thêm bác sĩ không hoạt động
+Nguyên nhân: Thiếu dependency spring-boot-starter-web trong build.gradle
+Hậu quả: Không mapping được Controller (@GetMapping, @PostMapping lỗi)
+
+4: Lỗi đường dẫn context-path
+Nguyên nhân: server.servlet.context-path=/med-manager
+Nhưng link HTML lại viết: <a href="/doctors">
+Hậu quả: 404
+-> Đúng: <a href="/med-manager/doctors">

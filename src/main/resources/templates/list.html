@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2 th:text="${hospitalName}"></h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Avatar</th>
+    </tr>
+
+    <tr th:each="d : ${doctors}">
+        <td th:text="${d.id}"></td>
+        <td th:text="${d.name}"></td>
+        <td>
+            <img th:src="@{/images/{img}(img=${d.avatar})}" width="80"/>
+        </td>
+    </tr>
+</table>
+
+<a href="/med-manager/doctors/add">Add Doctor</a>
+
+</body>
+</html>
